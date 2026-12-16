@@ -37,6 +37,16 @@ export default function Footer() {
                 )}
               </li>
             ))}
+            <li>
+              <Link to="/bpo-financeiro-mogi-das-cruzes" className="transition hover:text-white">
+                BPO financeiro em Mogi das Cruzes
+              </Link>
+            </li>
+            <li>
+              <Link to="/gestao-financeira-hoteis-pousadas-alto-tiete" className="transition hover:text-white">
+                Gestão financeira para hotéis e pousadas
+              </Link>
+            </li>
           </ul>
         </div>
 

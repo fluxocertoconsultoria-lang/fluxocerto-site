@@ -14,6 +14,8 @@ const ROTAS = [
   ['/', 'dist/index.html'],
   ['/mentoria', 'dist/mentoria/index.html'],
   ['/politica-de-privacidade', 'dist/politica-de-privacidade/index.html'],
+  ['/bpo-financeiro-mogi-das-cruzes', 'dist/bpo-financeiro-mogi-das-cruzes/index.html'],
+  ['/gestao-financeira-hoteis-pousadas-alto-tiete', 'dist/gestao-financeira-hoteis-pousadas-alto-tiete/index.html'],
 ]
 
 async function buscarConteudo() {
