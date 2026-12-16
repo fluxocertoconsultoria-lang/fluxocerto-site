@@ -21,7 +21,23 @@ const base = readFileSync(origem, 'utf8')
 const variante = (nome) => base.replace('</head>', `<!-- rota:${nome} --></head>`)
 
 // Ajustes de SEO por rota no HTML estático (o que o Google lê antes do JavaScript).
+const local = (rota, titulo, descricao) => (html) =>
+  html
+    .replace(/<title>[^<]*<\/title>/, `<title>${titulo}</title>`)
+    .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${descricao}$2`)
+    .replace('href="https://fluxocertoconsultoria.com.br/" />', `href="https://fluxocertoconsultoria.com.br/${rota}" />`)
+
 const ajustes = {
+  'bpo-financeiro-mogi-das-cruzes': local(
+    'bpo-financeiro-mogi-das-cruzes',
+    'BPO financeiro em Mogi das Cruzes | Fluxo Certo Consultoria',
+    'BPO financeiro em Mogi das Cruzes e no Alto Tietê: contas a pagar e a receber, conciliação, fluxo de caixa e DRE gerencial todo mês. Escritório na Vila Mogilar.',
+  ),
+  'gestao-financeira-hoteis-pousadas-alto-tiete': local(
+    'gestao-financeira-hoteis-pousadas-alto-tiete',
+    'Gestão financeira para hotéis e pousadas no Alto Tietê | Fluxo Certo',
+    'Gestão financeira, BPO e controladoria para hotéis e pousadas em Mogi das Cruzes e no Alto Tietê: diária média, ocupação, custos e fluxo de caixa na sazonalidade.',
+  ),
   admin: (html) =>
     html
       .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
@@ -44,7 +60,7 @@ const ajustes = {
       .replace('href="https://fluxocertoconsultoria.com.br/" />', 'href="https://fluxocertoconsultoria.com.br/politica-de-privacidade" />'),
 }
 
-for (const rota of ['admin', 'mentoria', 'politica-de-privacidade']) {
+for (const rota of ['admin', 'mentoria', 'politica-de-privacidade', 'bpo-financeiro-mogi-das-cruzes', 'gestao-financeira-hoteis-pousadas-alto-tiete']) {
   mkdirSync(`dist/${rota}`, { recursive: true })
   writeFileSync(`dist/${rota}/index.html`, ajustes[rota](variante(rota)))
 }
